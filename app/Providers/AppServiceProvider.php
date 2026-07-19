@@ -23,7 +23,24 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        $this->ensureSqliteDatabaseExists();
         $this->configureDefaults();
+    }
+
+    /**
+     * Ensure the SQLite database file exists on disk.
+     */
+    protected function ensureSqliteDatabaseExists(): void
+    {
+        if (config('database.default') !== 'sqlite') {
+            return;
+        }
+
+        $database = config('database.connections.sqlite.database');
+
+        if ($database && $database !== ':memory:' && ! file_exists($database)) {
+            touch($database);
+        }
     }
 
     /**
