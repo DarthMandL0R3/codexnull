@@ -12,17 +12,17 @@ class SnapshotFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => 'snap-'.fake()->unique()->bothify('??####'),
-            'resource_group' => 'rg-'.fake()->word(),
-            'subscription_id' => fake()->uuid(),
-            'region' => fake()->randomElement(['eastus', 'westeurope', 'northeurope', 'uksouth', 'westus2']),
-            'azure_resource_id' => fake()->uuid(),
-            'disk_name' => 'disk-'.fake()->word(),
-            'disk_size_gb' => fake()->randomElement([32, 64, 128, 256, 512]),
-            'owner_email' => fake()->safeEmail(),
-            'owner_name' => fake()->name(),
+            'name' => 'snap-'.\fake()->unique()->bothify('??####'),
+            'resource_group' => 'rg-'.\fake()->word(),
+            'subscription_id' => \fake()->uuid(),
+            'region' => \fake()->randomElement(['eastus', 'westeurope', 'northeurope', 'uksouth', 'westus2']),
+            'azure_resource_id' => \fake()->uuid(),
+            'disk_name' => 'disk-'.\fake()->word(),
+            'disk_size_gb' => \fake()->randomElement([32, 64, 128, 256, 512]),
+            'owner_email' => \fake()->safeEmail(),
+            'owner_name' => \fake()->name(),
             'status' => 'active',
-            'azure_created_at' => fake()->dateTimeBetween('-2 years', '-1 day'),
+            'azure_created_at' => \fake()->dateTimeBetween('-2 years', '-1 day'),
         ];
     }
 
@@ -34,7 +34,7 @@ class SnapshotFactory extends Factory
     public function olderThan(int $days): static
     {
         return $this->state(fn (array $attrs) => [
-            'azure_created_at' => now()->subDays($days + fake()->randomNumber(2)),
+            'azure_created_at' => now()->subDays($days + \fake()->randomNumber(2)),
         ]);
     }
 }

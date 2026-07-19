@@ -13,8 +13,8 @@ class DeletionRequestFactory extends Factory
     {
         return [
             'snapshot_id' => 1,
-            'owner_email' => fake()->safeEmail(),
-            'token' => fake()->sha256(),
+            'owner_email' => \fake()->safeEmail(),
+            'token' => \fake()->sha256(),
             'status' => 'pending',
         ];
     }
