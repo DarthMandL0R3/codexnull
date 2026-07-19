@@ -49,16 +49,16 @@ class DatabaseSeeder extends Seeder
                 'owner_email' => $snapshot->owner_email,
             ]);
 
-            if (fake()->boolean(40)) {
+            if (\fake()->boolean(40)) {
                 $deletionRequest->update(['status' => 'approved', 'approved_at' => now()]);
 
                 ServiceNowTicket::factory()->create([
                     'deletion_request_id' => $deletionRequest->id,
-                    'status' => fake()->randomElement(['open', 'in_progress', 'resolved', 'closed']),
+                    'status' => \fake()->randomElement(['open', 'in_progress', 'resolved', 'closed']),
                     'triggered_at' => now(),
-                    'resolved_at' => fake()->boolean(50) ? now()->addHours(fake()->randomNumber(2)) : null,
+                    'resolved_at' => \fake()->boolean(50) ? now()->addHours(\fake()->randomNumber(2)) : null,
                 ]);
-            } elseif (fake()->boolean(20)) {
+            } elseif (\fake()->boolean(20)) {
                 $deletionRequest->update(['status' => 'rejected', 'rejected_at' => now(), 'notes' => 'Retaining for compliance purposes.']);
             }
         }
